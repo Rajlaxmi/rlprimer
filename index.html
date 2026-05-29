@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RL Primer - Posts</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f3efe6;
+      --ink: #1a1a1a;
+      --muted: #5f5a50;
+      --rule: #d8d2c1;
+      --accent: #8a3324;
+      --accent-soft: #eaded5;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", Times, serif;
+      line-height: 1.55;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid currentColor;
+      transition: color 160ms ease, background-color 160ms ease;
+    }
+
+    a:hover,
+    a:focus-visible {
+      color: #5f2117;
+      background: var(--accent-soft);
+      outline: 0;
+    }
+
+    .page {
+      display: grid;
+      grid-template-columns: 230px minmax(0, 1fr);
+      gap: 52px;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 48px 24px 72px;
+    }
+
+    aside {
+      border-right: 1px solid var(--rule);
+      padding-right: 24px;
+    }
+
+    main {
+      max-width: 820px;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-weight: normal;
+      line-height: 1.15;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(2.3rem, 5vw, 3.4rem);
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: 2rem;
+    }
+
+    h3 {
+      margin: 42px 0 10px;
+      font-size: 1.45rem;
+    }
+
+    p {
+      margin: 0 0 18px;
+    }
+
+    .meta {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .intro {
+      max-width: 660px;
+      color: #34312d;
+      font-size: 1.1rem;
+    }
+
+    .tabs {
+      margin: 24px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .tabs li {
+      margin: 12px 0;
+      font-size: 1rem;
+    }
+
+    .issue-list {
+      margin: 0;
+      padding-left: 24px;
+      list-style-position: outside;
+    }
+
+    .issue-list li {
+      margin: 20px 0;
+      font-size: 1.06rem;
+    }
+
+    .issue-summary {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 0.96rem;
+      line-height: 1.45;
+    }
+
+    .section-note {
+      margin-bottom: 18px;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    footer {
+      margin-top: 56px;
+      padding-top: 18px;
+      border-top: 1px solid var(--rule);
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 760px) {
+      .page {
+        display: block;
+        padding: 36px 22px 64px;
+      }
+
+      aside {
+        margin-bottom: 32px;
+        padding: 0 0 22px;
+        border-right: 0;
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .issue-list {
+        padding-left: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <aside>
+      <p class="meta">Current index: 1 post</p>
+      <h1>RL Primer</h1>
+      <ul class="tabs" aria-label="Page sections">
+        <li><a href="#posts">Posts</a></li>
+      </ul>
+    </aside>
+
+    <main>
+      <section id="posts" aria-labelledby="posts-heading">
+        <p class="meta">Policy gradients, implementation notes, and reinforcement learning experiments</p>
+        <h2 id="posts-heading">Posts</h2>
+        <p class="intro">
+          A compact reading index for the materials in this repository. Each entry links to a post page with its code and supporting figures collected together.
+        </p>
+
+        <ol class="issue-list">
+          <li>
+            <a href="posts/reinforce/">REINFORCE for InvertedPendulum-v4</a>
+            <span class="issue-summary">
+              A PyTorch and Gymnasium implementation of the REINFORCE policy-gradient algorithm, including a Gaussian policy network, discounted returns, multi-seed training, and reward plotting.
+            </span>
+          </li>
+        </ol>
+      </section>
+
+      <footer>
+        Add new post folders under <code>posts/</code>, then add their pages to this index.
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
